@@ -54,9 +54,7 @@ export function AppHeader() {
           className="focus-ring flex shrink-0 items-center gap-2 rounded-btn"
           aria-label={`${APP_NAME} home`}
         >
-          <span className="grid h-7 w-7 place-items-center rounded-btn bg-accent text-accent-foreground">
-            <BrandMark className="h-5 w-5" />
-          </span>
+          <BrandMark className="h-7 w-7 rounded-btn" />
           <span className="text-body-md font-semibold tracking-tight text-foreground">
             {APP_NAME}
           </span>

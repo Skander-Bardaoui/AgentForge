@@ -3,13 +3,14 @@ import { describe, expect, it } from 'vitest';
 import { BrandMark } from './BrandMark';
 
 describe('BrandMark', () => {
-  it('renders a decorative anvil and spark mark', () => {
-    const { container } = render(<BrandMark className="h-5 w-5" />);
-    const svg = container.querySelector('svg');
+  it('renders the decorative brand icon', () => {
+    const { container } = render(<BrandMark className="h-7 w-7" />);
+    const img = container.querySelector('img');
 
-    expect(svg).not.toBeNull();
-    expect(svg).toHaveAttribute('aria-hidden', 'true');
-    expect(svg).toHaveClass('h-5', 'w-5');
-    expect(container.querySelectorAll('path')).toHaveLength(5);
+    expect(img).not.toBeNull();
+    expect(img?.getAttribute('src')).toBeTruthy();
+    expect(img).toHaveAttribute('aria-hidden', 'true');
+    expect(img).toHaveAttribute('alt', '');
+    expect(img).toHaveClass('h-7', 'w-7');
   });
 });
