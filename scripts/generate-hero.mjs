@@ -1,8 +1,9 @@
 import { writeFile } from 'node:fs/promises';
 
-const HEX = 'M32 5.5 L54.2 18.3 L54.2 45.7 L32 58.5 L9.8 45.7 L9.8 18.3 Z';
-const A_LEG = 'M21.6 45 L32 18.5 L42.4 45';
-const A_BAR = 'M25.4 37 H38.6';
+const ANVIL =
+  'M5 27.5 L18 22.5 H56 Q58.5 22.5 58.5 25 V31.5 H44 L41.5 36 L43 41 H48 V51 H16 V41 H22 L29.5 36 L27.5 31.5 H8 Q5 31.5 5 29 Z';
+const SPARK =
+  'M49 5.5 L51.3 11.2 L57 13.5 L51.3 15.8 L49 21.5 L46.7 15.8 L41 13.5 L46.7 11.2 Z';
 
 const chips = [
   { label: 'Framework', width: 114 },
@@ -41,25 +42,26 @@ function render(palette) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 380" width="1280" height="380" role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">AgentForge — configure stacks, verify toolchains, forge AI-ready projects</title>
-  <desc id="hero-desc">Animated AgentForge banner: the hexagon monogram draws in above the product name and the five setup steps, Framework, Environment, Install, Project and AI agent, appear in sequence.</desc>
+  <desc id="hero-desc">Animated AgentForge banner: the anvil-and-spark mark draws in above the product name and the five setup steps, Framework, Environment, Install, Project and AI agent, appear in sequence.</desc>
   <style>
     @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes tileIn { from { opacity: 0; transform: scale(0.72); } to { opacity: 1; transform: scale(1); } }
     @keyframes draw { to { stroke-dashoffset: 0; } }
     @keyframes fillIn { to { opacity: 1; } }
+    @keyframes pop { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(1); } }
     @keyframes ping { 0% { opacity: 0.5; transform: scale(1); } 70% { opacity: 0; transform: scale(1.4); } 100% { opacity: 0; transform: scale(1.4); } }
     @keyframes wave { 0%, 62%, 100% { fill: ${palette.chipBg}; } 12%, 34% { fill: ${palette.chipHl}; } }
     .rise { opacity: 0; animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
     .tile { opacity: 0; transform-box: fill-box; transform-origin: center; animation: tileIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s forwards; }
-    .hex-stroke { stroke-dasharray: 210; stroke-dashoffset: 210; animation: draw 1.1s ease 0.5s forwards; }
-    .hex-fill { opacity: 0; animation: fillIn 0.35s ease 0.72s forwards; }
-    .a-draw { stroke-dasharray: 90; stroke-dashoffset: 90; animation: draw 0.8s ease 1.05s forwards; }
+    .anvil-stroke { stroke-dasharray: 200; stroke-dashoffset: 200; animation: draw 1.05s ease 0.5s forwards; }
+    .anvil-fill { opacity: 0; animation: fillIn 0.35s ease 1.05s forwards; }
+    .spark { opacity: 0; transform-box: fill-box; transform-origin: center; animation: pop 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 1.25s forwards; }
     .ring { opacity: 0; transform-box: fill-box; transform-origin: center; animation: ping 5.6s ease-out 1.8s infinite; }
     .ring.late { animation-delay: 4.6s; }
     .chip { animation: wave 9s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) {
-      .rise, .tile { opacity: 1; animation: none; }
-      .hex-stroke, .a-draw { stroke-dashoffset: 0; animation: none; }
+      .rise, .tile, .anvil-fill, .spark { opacity: 1; animation: none; }
+      .anvil-stroke { stroke-dashoffset: 0; animation: none; }
       .ring, .chip { animation: none; }
     }
   </style>
@@ -76,10 +78,16 @@ function render(palette) {
 
   <g transform="translate(584 64) scale(1.75)">
     <rect class="tile" x="0" y="0" width="64" height="64" rx="14.4" fill="#1D4ED8"/>
-    <path class="hex-stroke" d="${HEX}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
-    <path class="hex-fill" d="${HEX}" fill="#FFFFFF"/>
-    <path class="a-draw" d="${A_LEG}" fill="none" stroke="#1D4ED8" stroke-width="6.6" stroke-linejoin="miter" stroke-linecap="butt"/>
-    <path class="a-draw" d="${A_BAR}" fill="none" stroke="#1D4ED8" stroke-width="6.6" stroke-linecap="butt"/>
+    <g class="anvil-fill">
+      <path d="${ANVIL}" transform="translate(0 3.2)" fill="#0F172A" opacity="0.2"/>
+      <path d="${ANVIL}" transform="translate(2.9 2.9)" fill="#FFFFFF" opacity="0.32"/>
+      <path d="${ANVIL}" fill="#FFFFFF"/>
+    </g>
+    <path class="anvil-stroke" d="${ANVIL}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+    <g class="spark">
+      <path d="${SPARK}" transform="translate(1.8 1.8)" fill="#FFFFFF" opacity="0.32"/>
+      <path d="${SPARK}" fill="#FFFFFF"/>
+    </g>
   </g>
 
   <text class="rise" style="animation-delay:0.4s" x="640" y="238" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="54" font-weight="700" letter-spacing="-1.4" fill="${palette.text}">AgentForge</text>
