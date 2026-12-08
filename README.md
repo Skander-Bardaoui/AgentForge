@@ -6,11 +6,11 @@
 </div>
 
 <p align="center">
-  <a href="https://github.com/Skander-Bardaoui/AgentForge/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Skander-Bardaoui/AgentForge?style=flat-square&color=1D4ED8&labelColor=0F172A"></a>
-  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/platform-Windows%2011-1D4ED8?style=flat-square&labelColor=0F172A">
-  <img alt="Electron 45" src="https://img.shields.io/badge/Electron-45-1D4ED8?style=flat-square&labelColor=0F172A">
-  <img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-strict-1D4ED8?style=flat-square&labelColor=0F172A">
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1D4ED8?style=flat-square&labelColor=0F172A"></a>
+  <a href="https://github.com/Skander-Bardaoui/AgentForge/releases/latest"><img alt="Latest release" src="docs/assets/badges/release.svg"></a>
+  <img alt="Windows 10 and 11" src="docs/assets/badges/platform.svg">
+  <img alt="Electron 45" src="docs/assets/badges/electron.svg">
+  <img alt="TypeScript strict" src="docs/assets/badges/typescript.svg">
+  <a href="LICENSE"><img alt="MIT license" src="docs/assets/badges/license.svg"></a>
 </p>
 
 <p align="center">
