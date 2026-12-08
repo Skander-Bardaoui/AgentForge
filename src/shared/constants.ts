@@ -14,6 +14,9 @@ export const APP_LANGUAGES = [
 
 export const DEFAULT_REMOTE_CATALOG_URL = 'https://github.com/agentforge-dev/catalog';
 
+export const AGENT_SKILLS_FRAMEWORK_ID = 'agent';
+export const AGENT_SKILLS_FRAMEWORK_NAME = 'All frameworks';
+
 export const IPC_CHANNELS = {
   agentFilesGenerate: 'agent-files:generate',
   agentFilesInspect: 'agent-files:inspect',

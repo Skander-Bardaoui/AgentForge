@@ -316,3 +316,61 @@ describe('skills CRUD', () => {
     expect((await store.list('react')).some((skill) => skill.id === 'react-review')).toBe(false);
   });
 });
+
+describe('shared agent skills', () => {
+  it('lists agent skills once and keeps one global enable state', async () => {
+    const all = await store.list();
+    const agentSkills = all.filter((skill) => skill.frameworkId === 'agent');
+
+    expect(agentSkills.map((skill) => skill.id)).toEqual([
+      'agent-code-navigation',
+      'agent-code-review',
+      'agent-debugging',
+      'agent-documentation',
+      'agent-git-workflow',
+      'agent-performance',
+      'agent-planning',
+      'agent-refactoring',
+      'agent-security-review',
+      'agent-testing',
+    ]);
+    expect(agentSkills.every((skill) => skill.frameworkName === 'All frameworks')).toBe(true);
+    expect(agentSkills.every((skill) => skill.tags.includes('agent'))).toBe(true);
+    expect(all.filter((skill) => skill.frameworkId === 'react')).toHaveLength(10);
+    expect((await store.list('react')).some((skill) => skill.frameworkId === 'agent')).toBe(false);
+
+    const disabled = await store.setEnabled('agent', 'agent-testing', 'catalog', false);
+
+    expect(disabled).toMatchObject({
+      id: 'agent-testing',
+      frameworkId: 'agent',
+      frameworkName: 'All frameworks',
+      enabled: false,
+    });
+    expect((await readIndex()).disabled).toEqual(['agent::agent-testing']);
+    expect((await store.list('agent')).find((skill) => skill.id === 'agent-testing')?.enabled).toBe(
+      false,
+    );
+
+    const detail = await store.get('agent', 'agent-planning');
+    expect(detail?.content).toContain('## When to use this skill');
+
+    await expect(store.setEnabled('agent', 'missing-skill', 'catalog', true)).rejects.toThrow(
+      /not found/,
+    );
+    await expect(store.setEnabled('agent', 'agent-testing', 'custom', true)).rejects.toThrow(
+      /specific framework/,
+    );
+  });
+
+  it('rejects custom skills for the shared group', async () => {
+    await expect(
+      store.create({
+        frameworkId: 'agent',
+        name: 'Agent rule',
+        description: 'Shared group description.',
+        content: '# Body',
+      }),
+    ).rejects.toThrow(/was not found/);
+  });
+});

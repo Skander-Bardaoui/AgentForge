@@ -40,6 +40,17 @@ const customSkill: SkillSummary = {
   enabled: true,
 };
 
+const agentSkill: SkillSummary = {
+  id: 'agent-planning',
+  name: 'agent-planning',
+  description: 'Plan work before editing code.',
+  frameworkId: 'agent',
+  frameworkName: 'All frameworks',
+  source: 'catalog',
+  tags: ['agent'],
+  enabled: true,
+};
+
 interface SkillsHarness {
   api: AgentForgeApi;
   list: ReturnType<typeof vi.fn>;
@@ -52,7 +63,7 @@ interface SkillsHarness {
 
 function createSkillsHarness(): SkillsHarness {
   const base = createTestApi();
-  const skills: SkillSummary[] = [catalogSkill, customSkill];
+  const skills: SkillSummary[] = [agentSkill, catalogSkill, customSkill];
 
   const list = vi.fn(async (): Promise<SkillSummary[]> => skills.map((skill) => ({ ...skill })));
 
@@ -177,6 +188,27 @@ describe('SkillsPage', () => {
 
     expect(screen.getByText('react-architecture')).toBeInTheDocument();
     expect(screen.queryByText('react-review')).not.toBeInTheDocument();
+  });
+
+  it('lists shared agent skills once with a global enable toggle', async () => {
+    const harness = createSkillsHarness();
+    window.agentForge = harness.api;
+
+    renderPage();
+
+    expect(await screen.findByText('agent-planning')).toBeInTheDocument();
+    expect(screen.getByText('All frameworks')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('switch', { name: 'Enable agent-planning' }));
+
+    await waitFor(() =>
+      expect(harness.setEnabled).toHaveBeenCalledWith(
+        'agent',
+        'agent-planning',
+        'catalog',
+        false,
+      ),
+    );
   });
 
   it('creates a custom skill from the drawer', async () => {

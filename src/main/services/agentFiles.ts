@@ -19,7 +19,7 @@ import {
   isFrameworkId,
   type CatalogSkill,
 } from './catalog';
-import { listFrameworkSkillRecords } from './skills';
+import { listAgentSkillRecords, listFrameworkSkillRecords } from './skills';
 
 export const AGENT_IDS = ['claude-code', 'opencode', 'qoder'] as const satisfies readonly AgentId[];
 
@@ -271,7 +271,10 @@ export async function listAgentSkills(frameworkId: string): Promise<AgentSkillSu
     throw new TypeError('Invalid framework ID.');
   }
 
-  const records = await listFrameworkSkillRecords(frameworkId);
+  const records = [
+    ...(await listFrameworkSkillRecords(frameworkId)),
+    ...(await listAgentSkillRecords()),
+  ];
 
   return records.map((skill) => ({
     id: skill.id,
@@ -317,7 +320,10 @@ export async function previewAgentFiles(
   }
 
   const catalogContext = await getFrameworkAgentContext(frameworkId);
-  const records = await listFrameworkSkillRecords(frameworkId);
+  const records = [
+    ...(await listFrameworkSkillRecords(frameworkId)),
+    ...(await listAgentSkillRecords()),
+  ];
 
   for (const skillId of seen) {
     if (!records.some((skill) => skill.id === skillId)) {

@@ -2,6 +2,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { app } from 'electron';
 import { z } from 'zod';
+import { AGENT_SKILLS_FRAMEWORK_ID, AGENT_SKILLS_FRAMEWORK_NAME } from '@shared/constants';
 import type {
   CustomSkillInput,
   FrameworkManifest,
@@ -208,12 +209,27 @@ export class SkillsStore {
   ) {}
 
   async list(frameworkId?: string): Promise<SkillSummary[]> {
-    const frameworks = await this.resolveFrameworks(frameworkId);
+    if (frameworkId === AGENT_SKILLS_FRAMEWORK_ID) {
+      return (await this.readAgentRecords())
+        .map(toSummary)
+        .sort((left, right) => left.name.localeCompare(right.name));
+    }
+
+    if (frameworkId !== undefined) {
+      const framework = await this.requireFramework(frameworkId);
+      return (await this.readFrameworkRecords(framework))
+        .map(toSummary)
+        .sort((left, right) => left.name.localeCompare(right.name));
+    }
+
+    const frameworks = await this.catalog.listFrameworks();
     const records: FrameworkSkillRecord[] = [];
 
     for (const framework of frameworks) {
       records.push(...(await this.readFrameworkRecords(framework)));
     }
+
+    records.push(...(await this.readAgentRecords()));
 
     return records.map(toSummary).sort((left, right) => {
       const frameworkOrder = left.frameworkName.localeCompare(right.frameworkName);
@@ -230,13 +246,20 @@ export class SkillsStore {
       throw new TypeError('Invalid skill ID.');
     }
 
-    const framework = await this.catalog.getFramework(frameworkId);
+    let records: FrameworkSkillRecord[];
 
-    if (!framework) {
-      return null;
+    if (frameworkId === AGENT_SKILLS_FRAMEWORK_ID) {
+      records = await this.readAgentRecords();
+    } else {
+      const framework = await this.catalog.getFramework(frameworkId);
+
+      if (!framework) {
+        return null;
+      }
+
+      records = await this.readFrameworkRecords(framework);
     }
 
-    const records = await this.readFrameworkRecords(framework);
     const record = records.find((entry) => entry.id === skillId);
 
     if (!record) {
@@ -406,18 +429,30 @@ export class SkillsStore {
     }
 
     const parsedSource = parseSkillSource(source);
-    await this.requireFramework(frameworkId);
     const index = await this.readIndex();
-    const context = await this.catalog.getAgentContext(frameworkId);
     const customEntry = index.customSkills.find(
       (entry) => entry.id === skillId && entry.frameworkId === frameworkId,
     );
+    let catalogSkillIds: string[];
+
+    if (frameworkId === AGENT_SKILLS_FRAMEWORK_ID) {
+      if (parsedSource === 'custom') {
+        throw new SkillValidationError('Custom skills must belong to a specific framework.');
+      }
+
+      catalogSkillIds = (await this.catalog.getAgentSkills()).map((skill) => skill.id);
+    } else {
+      await this.requireFramework(frameworkId);
+      catalogSkillIds = (await this.catalog.getAgentContext(frameworkId)).skills.map(
+        (skill) => skill.id,
+      );
+    }
 
     if (parsedSource === 'custom') {
       if (!customEntry) {
         throw new SkillValidationError(`Custom skill "${skillId}" was not found.`);
       }
-    } else if (!context.skills.some((skill) => skill.id === skillId)) {
+    } else if (!catalogSkillIds.includes(skillId)) {
       throw new SkillValidationError(`Catalog skill "${skillId}" was not found.`);
     }
 
@@ -454,16 +489,26 @@ export class SkillsStore {
     return this.readFrameworkRecords(framework);
   }
 
-  private async resolveFrameworks(frameworkId?: string): Promise<FrameworkManifest[]> {
-    if (frameworkId === undefined) {
-      return this.catalog.listFrameworks();
-    }
+  async listAgentSkillRecords(): Promise<FrameworkSkillRecord[]> {
+    return this.readAgentRecords();
+  }
 
-    if (!isFrameworkId(frameworkId)) {
-      throw new TypeError('Invalid framework ID.');
-    }
+  private async readAgentRecords(): Promise<FrameworkSkillRecord[]> {
+    const skills = await this.catalog.getAgentSkills();
+    const index = await this.readIndex();
+    const disabled = new Set(index.disabled);
 
-    return [await this.requireFramework(frameworkId)];
+    return skills.map((skill) => ({
+      id: skill.id,
+      name: skill.name,
+      description: skill.description,
+      content: skill.content,
+      frameworkId: AGENT_SKILLS_FRAMEWORK_ID,
+      frameworkName: AGENT_SKILLS_FRAMEWORK_NAME,
+      source: 'catalog',
+      tags: [AGENT_SKILLS_FRAMEWORK_ID],
+      enabled: !disabled.has(skillKey(AGENT_SKILLS_FRAMEWORK_ID, skill.id)),
+    }));
   }
 
   private async requireFramework(frameworkId: string): Promise<FrameworkManifest> {
@@ -697,4 +742,8 @@ export function setSkillEnabled(
 
 export function listFrameworkSkillRecords(frameworkId: string): Promise<FrameworkSkillRecord[]> {
   return getSkillsStore().listFrameworkSkillRecords(frameworkId);
+}
+
+export function listAgentSkillRecords(): Promise<FrameworkSkillRecord[]> {
+  return getSkillsStore().listAgentSkillRecords();
 }

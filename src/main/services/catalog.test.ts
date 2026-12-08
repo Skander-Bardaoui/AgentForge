@@ -100,6 +100,31 @@ describe('CatalogLoader', () => {
     await expect(loader.getAgentContext('missing')).rejects.toThrow(/was not found/);
   });
 
+  it('loads shared agent skills once and caches them', async () => {
+    const loader = new CatalogLoader(resolve('catalog'));
+
+    const skills = await loader.getAgentSkills();
+    const cached = await loader.getAgentSkills();
+
+    expect(cached).toBe(skills);
+    expect(skills.map((skill) => skill.id)).toEqual([
+      'agent-code-navigation',
+      'agent-code-review',
+      'agent-debugging',
+      'agent-documentation',
+      'agent-git-workflow',
+      'agent-performance',
+      'agent-planning',
+      'agent-refactoring',
+      'agent-security-review',
+      'agent-testing',
+    ]);
+    expect(skills.every((skill) => skill.description.length > 0)).toBe(true);
+    expect(skills.find((skill) => skill.id === 'agent-planning')?.content).toContain(
+      '## When to use this skill',
+    );
+  });
+
   it('loads context and validated skills for every added framework', async () => {
     const loader = new CatalogLoader(resolve('catalog'));
     const expectedSkills: Record<string, string[]> = {

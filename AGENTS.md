@@ -54,6 +54,8 @@ catalog/
     context.md           Project context for generated agent instructions
     logo.svg             Local logo asset referenced by the manifest
     skills/<skill>/SKILL.md  Agent skills with YAML frontmatter and instructions
+  agent/
+    skills/<skill>/SKILL.md  Cross-framework agent skills offered to every project
 ```
 
 `stitch_agentforge_developer_workspace_ui/` contains read-only UI design references. The Tailwind tokens mirror its design system; do not edit that folder.

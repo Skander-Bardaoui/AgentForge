@@ -5,12 +5,14 @@ import { join, resolve } from 'node:path';
 import { app } from 'electron';
 import { parse as parseYaml } from 'yaml';
 import { z } from 'zod';
+import { AGENT_SKILLS_FRAMEWORK_ID } from '@shared/constants';
 import type { FrameworkManifest } from '@shared/types';
 import { parseSkillFile, SkillFileError } from './skill-file';
 
 const MANIFEST_FILE = 'manifest.yaml';
 const CONTEXT_FILE = 'context.md';
 const SKILLS_DIRECTORY = 'skills';
+const SHARED_SKILLS_DIRECTORY = AGENT_SKILLS_FRAMEWORK_ID;
 const SKILL_FILE = 'SKILL.md';
 const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const VARIABLE_NAME = /^[a-zA-Z][a-zA-Z0-9]*$/;
@@ -229,9 +231,60 @@ function readSkillMetadata(
   }
 }
 
+async function readSkillsDirectory(skillsDir: string): Promise<CatalogSkill[]> {
+  let entries: Dirent[];
+
+  try {
+    entries = await readdir(skillsDir, { withFileTypes: true });
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+
+    if (code === 'ENOENT') {
+      entries = [];
+    } else {
+      throw new CatalogLoadError(`Unable to read skills at ${skillsDir}.`, { cause: error });
+    }
+  }
+
+  const skills: CatalogSkill[] = [];
+
+  for (const entry of entries) {
+    if (!entry.isDirectory() || !KEBAB_CASE.test(entry.name)) {
+      continue;
+    }
+
+    const skillPath = join(skillsDir, entry.name, SKILL_FILE);
+
+    if (!(await fileExists(skillPath))) {
+      continue;
+    }
+
+    let content: string;
+
+    try {
+      content = await readFile(skillPath, 'utf8');
+    } catch (error) {
+      throw new CatalogLoadError(`Unable to read skill at ${skillPath}.`, { cause: error });
+    }
+
+    const metadata = readSkillMetadata(content, skillPath);
+
+    skills.push({
+      id: entry.name,
+      name: metadata.name,
+      description: metadata.description,
+      content,
+    });
+  }
+
+  skills.sort((left, right) => left.id.localeCompare(right.id));
+  return skills;
+}
+
 // Manifests are declarative data; this loader never executes their command strings.
 export class CatalogLoader {
   private cache: Promise<FrameworkManifest[]> | null = null;
+  private agentSkillsCache: Promise<CatalogSkill[]> | null = null;
   private readonly contextCache = new Map<string, Promise<FrameworkAgentContext>>();
 
   constructor(private readonly catalogDir: string) {}
@@ -250,6 +303,19 @@ export class CatalogLoader {
   async getFramework(id: string): Promise<FrameworkManifest | null> {
     const frameworks = await this.listFrameworks();
     return frameworks.find((framework) => framework.id === id) ?? null;
+  }
+
+  getAgentSkills(): Promise<CatalogSkill[]> {
+    if (!this.agentSkillsCache) {
+      const skillsDir = join(this.catalogDir, SHARED_SKILLS_DIRECTORY, SKILLS_DIRECTORY);
+
+      this.agentSkillsCache = readSkillsDirectory(skillsDir).catch((error: unknown) => {
+        this.agentSkillsCache = null;
+        throw error;
+      });
+    }
+
+    return this.agentSkillsCache;
   }
 
   getAgentContext(id: string): Promise<FrameworkAgentContext> {
@@ -291,53 +357,7 @@ export class CatalogLoader {
       });
     }
 
-    const skillsDir = join(frameworkDir, SKILLS_DIRECTORY);
-    let entries: Dirent[];
-
-    try {
-      entries = await readdir(skillsDir, { withFileTypes: true });
-    } catch (error) {
-      const code = (error as NodeJS.ErrnoException).code;
-
-      if (code === 'ENOENT') {
-        entries = [];
-      } else {
-        throw new CatalogLoadError(`Unable to read skills at ${skillsDir}.`, { cause: error });
-      }
-    }
-
-    const skills: CatalogSkill[] = [];
-
-    for (const entry of entries) {
-      if (!entry.isDirectory() || !KEBAB_CASE.test(entry.name)) {
-        continue;
-      }
-
-      const skillPath = join(skillsDir, entry.name, SKILL_FILE);
-
-      if (!(await fileExists(skillPath))) {
-        continue;
-      }
-
-      let content: string;
-
-      try {
-        content = await readFile(skillPath, 'utf8');
-      } catch (error) {
-        throw new CatalogLoadError(`Unable to read skill at ${skillPath}.`, { cause: error });
-      }
-
-      const metadata = readSkillMetadata(content, skillPath);
-
-      skills.push({
-        id: entry.name,
-        name: metadata.name,
-        description: metadata.description,
-        content,
-      });
-    }
-
-    skills.sort((left, right) => left.id.localeCompare(right.id));
+    const skills = await readSkillsDirectory(join(frameworkDir, SKILLS_DIRECTORY));
 
     return { frameworkId: id, context, skills };
   }
@@ -443,4 +463,8 @@ export function getFramework(id: string): Promise<FrameworkManifest | null> {
 
 export function getFrameworkAgentContext(id: string): Promise<FrameworkAgentContext> {
   return getCatalogLoader().getAgentContext(id);
+}
+
+export function getAgentCatalogSkills(): Promise<CatalogSkill[]> {
+  return getCatalogLoader().getAgentSkills();
 }

@@ -160,6 +160,16 @@ describe('previewAgentFiles', () => {
       'state-management',
       'styling',
       'testing',
+      'agent-code-navigation',
+      'agent-code-review',
+      'agent-debugging',
+      'agent-documentation',
+      'agent-git-workflow',
+      'agent-performance',
+      'agent-planning',
+      'agent-refactoring',
+      'agent-security-review',
+      'agent-testing',
     ]);
 
     const preview = await previewAgentFiles('react', 'qoder', { skillIds: ['architecture'] });
@@ -176,6 +186,19 @@ describe('previewAgentFiles', () => {
     await expect(
       previewAgentFiles('react', 'claude-code', { skillIds: ['missing-skill'] }),
     ).rejects.toThrow(/Unknown skill/);
+  });
+
+  it('generates shared agent skills for any framework', async () => {
+    const preview = await previewAgentFiles('react', 'claude-code', {
+      skillIds: ['agent-planning'],
+    });
+
+    expect(preview.files.map((file) => file.path)).toEqual([
+      'CLAUDE.md',
+      '.claude/skills/agent-planning/SKILL.md',
+    ]);
+    expect(preview.files[0]?.content).toContain('`agent-planning`');
+    expect(preview.files[1]?.content).toContain('# Agent planning');
   });
 
   it('includes custom skills in generated agent files', async () => {
