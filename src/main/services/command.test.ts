@@ -143,4 +143,91 @@ describe('resolveCommandTarget', () => {
 
     expect(target.args.at(-1)).toBe('""C:\\Program Files\\nodejs\\npm.cmd" "--version""');
   });
+
+  describe('well-known install directories', () => {
+    const PYTHON_ENV: NodeJS.ProcessEnv = {
+      ...WINDOWS_ENV,
+      PATH: 'C:\\Windows\\System32',
+      LOCALAPPDATA: 'C:\\Users\\me\\AppData\\Local',
+      APPDATA: 'C:\\Users\\me\\AppData\\Roaming',
+      ProgramFiles: 'C:\\Program Files',
+    };
+
+    it('finds python installed after the app started', () => {
+      const target = resolveCommandTarget('python', ['-m', 'pip'], {
+        platform: 'win32',
+        env: PYTHON_ENV,
+        isFile: existingFiles([
+          'C:\\Users\\me\\AppData\\Local\\Programs\\Python\\Python312\\python.exe',
+        ]),
+        listDir: (path) =>
+          path === 'C:\\Users\\me\\AppData\\Local\\Programs\\Python'
+            ? ['Launcher', 'Python310', 'Python312']
+            : [],
+      });
+
+      expect(target.executable).toBe(
+        'C:\\Users\\me\\AppData\\Local\\Programs\\Python\\Python312\\python.exe',
+      );
+    });
+
+    it('prefers PATH matches over well-known directories', () => {
+      const target = resolveCommandTarget('python', ['--version'], {
+        platform: 'win32',
+        env: { ...PYTHON_ENV, PATH: 'C:\\tools\\python' },
+        isFile: existingFiles([
+          'C:\\tools\\python\\python.exe',
+          'C:\\Users\\me\\AppData\\Local\\Programs\\Python\\Python312\\python.exe',
+        ]),
+        listDir: () => ['Python312'],
+      });
+
+      expect(target.executable).toBe('C:\\tools\\python\\python.exe');
+    });
+
+    it('finds pip-installed console scripts in the Python Scripts directory', () => {
+      const target = resolveCommandTarget('django-admin', ['--version'], {
+        platform: 'win32',
+        env: PYTHON_ENV,
+        isFile: existingFiles([
+          'C:\\Users\\me\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\django-admin.exe',
+        ]),
+        listDir: (path) =>
+          path === 'C:\\Users\\me\\AppData\\Local\\Programs\\Python' ? ['Python312'] : [],
+      });
+
+      expect(target.executable).toBe(
+        'C:\\Users\\me\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\django-admin.exe',
+      );
+    });
+
+    it('finds shims written to the WinGet Links directory', () => {
+      const target = resolveCommandTarget('composer', ['--version'], {
+        platform: 'win32',
+        env: PYTHON_ENV,
+        isFile: existingFiles([
+          'C:\\Users\\me\\AppData\\Local\\Microsoft\\WinGet\\Links\\composer.bat',
+        ]),
+        listDir: () => [],
+      });
+
+      expect(target.executable).toBe('C:\\Windows\\System32\\cmd.exe');
+      expect(target.args.at(-1)).toBe(
+        '""C:\\Users\\me\\AppData\\Local\\Microsoft\\WinGet\\Links\\composer.bat" "--version""',
+      );
+    });
+
+    it('does not scan well-known directories without a profile path', () => {
+      const target = resolveCommandTarget('python', ['--version'], {
+        platform: 'win32',
+        env: { ...WINDOWS_ENV, PATH: 'C:\\Windows\\System32' },
+        isFile: existingFiles([
+          'C:\\Users\\me\\AppData\\Local\\Programs\\Python\\Python312\\python.exe',
+        ]),
+        listDir: () => ['Python312'],
+      });
+
+      expect(target.executable).toBe('python');
+    });
+  });
 });

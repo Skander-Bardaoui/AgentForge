@@ -21,6 +21,7 @@ import type {
 import { getFramework } from './catalog';
 import { resolveCommandTarget } from './command';
 import { checkFramework, checkFrameworkRequirement, getPlatform } from './environment';
+import { refreshWindowsPath } from './windows-env';
 
 export const INSTALL_TIMEOUT_MS = 10 * 60_000;
 
@@ -575,6 +576,7 @@ class InstallSessionController {
         }
       }
 
+      await refreshWindowsPath();
       const check = await checkFrameworkRequirement(this.framework.id, step.requirementId);
       step.check = check;
       this.emitCheckResult(step, check);

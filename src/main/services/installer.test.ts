@@ -476,19 +476,37 @@ describe('installMissing', () => {
     expect(wingetCalls).toBe(2);
   });
 
-  it('installs Django and adds the django-admin shim to a PATH folder', async () => {
+  it('installs Python before Django and verifies both', async () => {
     const logDirectory = await createLogDirectory();
+    let pythonCheckCount = 0;
     let djangoCheckCount = 0;
-    const pythonCalls: string[][] = [];
+    const commands: string[] = [];
 
     respondToSpawn((executable, args, child) => {
-      if (executable === 'django-admin') {
+      const command = args.join(' ');
+
+      if (command === '--version') {
+        pythonCheckCount += 1;
+
+        if (pythonCheckCount === 1) {
+          child.emit(
+            'error',
+            Object.assign(new Error(`spawn ${executable} ENOENT`), { code: 'ENOENT' }),
+          );
+          return;
+        }
+
+        versionOutput(child, 'Python 3.12.8');
+        return;
+      }
+
+      if (command === '-m django --version') {
         djangoCheckCount += 1;
 
         if (djangoCheckCount === 1) {
           child.emit(
             'error',
-            Object.assign(new Error('spawn django-admin ENOENT'), { code: 'ENOENT' }),
+            Object.assign(new Error(`spawn ${executable} ENOENT`), { code: 'ENOENT' }),
           );
           return;
         }
@@ -497,8 +515,19 @@ describe('installMissing', () => {
         return;
       }
 
-      expect(executable).toBe('python');
-      pythonCalls.push(args);
+      commands.push([executable, ...args].join(' '));
+
+      if (executable === 'winget') {
+        expect(args).toEqual([
+          'install',
+          '--id',
+          'Python.Python.3.12',
+          '--exact',
+          '--accept-source-agreements',
+          '--accept-package-agreements',
+        ]);
+      }
+
       child.emit('close', 0, null);
     });
 
@@ -509,16 +538,20 @@ describe('installMissing', () => {
     });
 
     expect(result.status).toBe('completed');
+    expect(result.steps.map((step) => step.id)).toEqual(['python', 'django']);
     expect(result.steps[0]).toMatchObject({
+      id: 'python',
+      status: 'done',
+      check: { status: 'installed', detectedVersion: '3.12.8' },
+    });
+    expect(result.steps[1]).toMatchObject({
       id: 'django',
       status: 'done',
       check: { status: 'installed', detectedVersion: '5.2.20' },
     });
-    expect(confirmations()).toHaveLength(1);
-
-    const shimCommand = pythonCalls.find((args) => args.join(' ').includes('django-admin.bat'));
-    expect(shimCommand).toBeDefined();
-    expect(shimCommand?.join(' ')).toContain('@python -m django %*');
+    expect(confirmations()).toHaveLength(2);
+    expect(commands.join('\n')).toContain('django~=5.2.0');
+    expect(commands.join('\n')).toContain('Python.Python.3.12');
   });
 
   it.runIf(process.platform === 'win32')(

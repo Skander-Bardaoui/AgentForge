@@ -25,7 +25,8 @@ vi.mock('electron', () => ({
   },
 }));
 
-import { checkFramework, detectPlatform, getPlatform } from './environment';
+import type { FrameworkRequirement } from '@shared/types';
+import { checkFramework, detectPlatform, getPlatform, selectCheckCommand } from './environment';
 
 class FakeChildProcess extends EventEmitter {
   readonly stdout = new EventEmitter();
@@ -74,6 +75,31 @@ describe('platform detection', () => {
 
   it('exposes the current platform', () => {
     expect(['windows', 'macos', 'linux']).toContain(getPlatform());
+  });
+});
+
+describe('selectCheckCommand', () => {
+  const requirement: FrameworkRequirement = {
+    id: 'python',
+    name: 'Python',
+    minVersion: '3.10.0',
+    checkCommand: 'python3 --version',
+    checkCommands: { windows: 'python --version' },
+    versionRegex: 'Python (\\d+\\.\\d+\\.\\d+)',
+    install: {
+      windows: 'winget install --id Python.Python.3.12 --exact',
+      macos: 'brew install python@3.12',
+      linux: 'sudo apt-get install -y python3',
+    },
+  };
+
+  it('uses the platform-specific override when present', () => {
+    expect(selectCheckCommand(requirement, 'windows')).toBe('python --version');
+  });
+
+  it('falls back to the shared check command', () => {
+    expect(selectCheckCommand(requirement, 'macos')).toBe('python3 --version');
+    expect(selectCheckCommand(requirement, 'linux')).toBe('python3 --version');
   });
 });
 

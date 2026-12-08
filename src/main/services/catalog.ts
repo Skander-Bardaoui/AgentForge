@@ -22,12 +22,23 @@ const installCommandsSchema = z.strictObject({
   linux: z.string().trim().min(1),
 });
 
+const platformCheckCommandsSchema = z
+  .strictObject({
+    windows: z.string().trim().min(1).optional(),
+    macos: z.string().trim().min(1).optional(),
+    linux: z.string().trim().min(1).optional(),
+  })
+  .refine((value) => Object.values(value).some(Boolean), {
+    message: 'Provide at least one platform-specific check command.',
+  });
+
 const requirementSchema = z
   .strictObject({
     id: z.string().regex(KEBAB_CASE, 'Use kebab-case for requirement IDs.'),
     name: z.string().trim().min(1),
     minVersion: z.string().trim().min(1),
     checkCommand: z.string().trim().min(1),
+    checkCommands: platformCheckCommandsSchema.optional(),
     versionRegex: z
       .string()
       .trim()

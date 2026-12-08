@@ -6,16 +6,28 @@ language: Python
 logo: logo.svg
 recommendedVersion: '5.2'
 requirements:
+  - id: python
+    name: Python
+    minVersion: '3.10.0'
+    checkCommand: python3 --version
+    checkCommands:
+      windows: python --version
+    versionRegex: 'Python (\d+\.\d+\.\d+)'
+    install:
+      windows: winget install --id Python.Python.3.12 --exact --accept-source-agreements --accept-package-agreements
+      macos: brew install python@3.12
+      linux: sudo apt-get install -y python3
   - id: django
     name: Django
     minVersion: '5.2.0'
-    checkCommand: django-admin --version
+    checkCommand: python3 -m django --version
+    checkCommands:
+      windows: python -m django --version
     versionRegex: '(\d+\.\d+\.\d+)'
     install:
-      windows: >-
-        python -m pip install "django~=5.2.0" && python -c "import os; links=os.path.join(os.environ['LOCALAPPDATA'],'Microsoft','WinGet','Links'); os.makedirs(links,exist_ok=True); open(os.path.join(links,'django-admin.bat'),'w').write('@python -m django %*')"
-      macos: python3 -m pip install "django~=5.2.0"
-      linux: python3 -m pip install "django~=5.2.0"
+      windows: python -m pip install "django~=5.2.0"
+      macos: python3 -m pip install --user "django~=5.2.0"
+      linux: python3 -m pip install --user "django~=5.2.0"
 scaffold:
   command: django-admin startproject {{packageName}} {{projectName}}
   createProjectDirectory: true

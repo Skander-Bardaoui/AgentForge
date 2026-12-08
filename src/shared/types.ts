@@ -38,6 +38,7 @@ export interface FrameworkRequirement {
   name: string;
   minVersion: string;
   checkCommand: string;
+  checkCommands?: Partial<Record<SupportedPlatform, string>>;
   versionRegex: string;
   install: RequirementInstallCommands;
 }

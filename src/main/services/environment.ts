@@ -8,6 +8,7 @@ import type {
 } from '@shared/types';
 import { getFramework } from './catalog';
 import { resolveCommandTarget } from './command';
+import { refreshWindowsPath } from './windows-env';
 
 export const CHECK_TIMEOUT_MS = 10_000;
 
@@ -237,8 +238,11 @@ function missingResult(requirement: FrameworkRequirement, error: string): CheckR
   };
 }
 
-async function checkRequirement(requirement: FrameworkRequirement): Promise<CheckResult> {
-  const execution = await executeCheckCommand(requirement.checkCommand);
+async function checkRequirement(
+  requirement: FrameworkRequirement,
+  platform: SupportedPlatform,
+): Promise<CheckResult> {
+  const execution = await executeCheckCommand(selectCheckCommand(requirement, platform));
 
   if (execution.spawnError) {
     const error =
@@ -296,6 +300,13 @@ async function checkRequirement(requirement: FrameworkRequirement): Promise<Chec
   };
 }
 
+export function selectCheckCommand(
+  requirement: FrameworkRequirement,
+  platform: SupportedPlatform,
+): string {
+  return requirement.checkCommands?.[platform] ?? requirement.checkCommand;
+}
+
 // Only checkCommand values loaded from a catalog manifest reach spawn.
 export async function checkFramework(frameworkId: string): Promise<FrameworkCheckResult> {
   const framework = await getFramework(frameworkId);
@@ -305,7 +316,10 @@ export async function checkFramework(frameworkId: string): Promise<FrameworkChec
   }
 
   const platform = getPlatform();
-  const results = await Promise.all(framework.requirements.map(checkRequirement));
+  await refreshWindowsPath();
+  const results = await Promise.all(
+    framework.requirements.map((requirement) => checkRequirement(requirement, platform)),
+  );
 
   return {
     frameworkId: framework.id,
@@ -330,5 +344,6 @@ export async function checkFrameworkRequirement(
     throw new Error(`Unknown requirement "${requirementId}" for framework "${frameworkId}".`);
   }
 
-  return checkRequirement(requirement);
+  await refreshWindowsPath();
+  return checkRequirement(requirement, getPlatform());
 }
