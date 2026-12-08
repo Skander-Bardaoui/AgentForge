@@ -1,0 +1,61 @@
+appId: com.agentforge.app
+productName: AgentForge
+copyright: Copyright © 2026 AgentForge
+
+directories:
+  output: dist
+  buildResources: build
+
+files:
+  - out/**/*
+  - catalog/**/*
+  - package.json
+  - '!**/*.map'
+
+asar: true
+compression: normal
+
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-setup-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: AgentForge
+  uninstallDisplayName: AgentForge ${version}
+
+mac:
+  icon: build/icon.png
+  category: public.app-category.developer-tools
+  identity: null
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+  artifactName: ${productName}-${version}-${arch}.${ext}
+
+linux:
+  icon: build/icon.png
+  category: Development
+  maintainer: AgentForge
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-${arch}.${ext}

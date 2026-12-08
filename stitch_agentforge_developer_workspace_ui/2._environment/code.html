@@ -1,0 +1,494 @@
+<!DOCTYPE html><html lang="en" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2. Environment — AgentForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-hover': '#1E40AF',
+        'success': '#16A34A',
+        'success-container': '#F0FDF4',
+        'on-success-container': '#15803D',
+        'warning': '#D97706',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#B45309',
+        'error': '#DC2626',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#B91C1C',
+        'terminal-bg': '#0F172A',
+        'terminal-text': '#E2E8F0',
+        'terminal-muted': '#94A3B8',
+        'terminal-border': '#1E293B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-container': '#F1F5F9',
+        'light-on-surface-container': '#0F172A',
+        'light-on-surface-variant': '#64748B',
+        'light-outline': '#E2E8F0',
+        'light-outline-strong': '#CBD5E1',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF6FF',
+        'light-on-primary-container': '#1E40AF',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container': '#1E293B',
+        'dark-on-surface-container': '#F8FAFC',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#334155',
+        'dark-outline-strong': '#475569',
+        'dark-primary': '#3B82F6',
+        'dark-on-primary': '#0B1120',
+        'dark-primary-container': '#172554',
+        'dark-on-primary-container': '#DBEAFE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'btn': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header (56px) -->
+    <header class="h-14 bg-light-surface dark:bg-dark-surface border-b border-light-outline dark:border-dark-outline px-gutter-lg flex items-center justify-between sticky top-0 z-30 shrink-0">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="../framework/Framework.html" class="flex items-center gap-2.5 text-light-on-surface dark:text-dark-on-surface">
+          <div class="w-7 h-7 rounded-btn bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+          </div>
+          <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">AgentForge</span>
+        </a>
+
+        <div class="h-4 w-px bg-light-outline dark:bg-dark-outline" aria-hidden="true"></div>
+
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5">
+          <span class="font-caption text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="caption">Workspace</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-light-on-surface-variant dark:text-dark-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+          <span class="font-caption text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="caption">NestJS 10</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-light-on-surface-variant dark:text-dark-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">2. Environment</span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" class="inline-flex items-center gap-gutter-sm px-2.5 py-1.5 rounded-btn bg-light-background dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-outline-strong transition-colors duration-state-change">
+          <i data-lucide="search" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+          <span class="font-caption text-caption" data-design-text-token="caption">Search</span>
+          <kbd class="px-1.5 py-0.5 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Ctrl+K</kbd>
+        </button>
+
+        <a href="../skills-library/SkillsLibrary.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-btn bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <i data-lucide="book-open" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Skills</span>
+        </a>
+
+        <a href="../settings/Settings.html" aria-label="Settings" class="inline-flex items-center justify-center w-8 h-8 rounded-btn bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <i data-lucide="settings" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        </a>
+
+        <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Theme and language preferences" class="inline-flex items-center gap-1.5 pl-1.5 pr-2 py-1 rounded-btn border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span class="w-6 h-6 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5" stroke-width="1.5" aria-hidden="true"></i>
+          </span>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-light-on-surface-variant dark:text-dark-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="flex-1 flex">
+      <!-- Left Vertical Progress Rail -->
+      <aside class="w-[260px] shrink-0 bg-light-surface dark:bg-dark-surface border-r border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col justify-between">
+        <div>
+          <div class="mb-gutter-md">
+            <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Project setup</h2>
+            <p class="font-caption text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5" data-design-text-token="caption">Configure stack &amp; AI context</p>
+          </div>
+
+          <nav aria-label="Setup steps" class="relative">
+            <div class="absolute left-5 top-5 bottom-5 w-px bg-light-outline dark:bg-dark-outline" aria-hidden="true"></div>
+
+            <ol class="relative flex flex-col gap-1">
+              <!-- Step 1: Completed -->
+              <li>
+                <a href="../framework/Framework.html" class="flex items-start gap-3 p-2 rounded-DEFAULT hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                  <span class="relative z-10 w-6 h-6 rounded-full bg-success text-light-on-primary flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5" stroke-width="2" aria-hidden="true"></i>
+                  </span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Framework</span>
+                    <span class="font-caption text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="caption">Select target stack</span>
+                  </div>
+                </a>
+              </li>
+
+              <!-- Step 2: Current -->
+              <li>
+                <a href="../environment/Environment.html" class="flex items-start gap-3 p-2 rounded-DEFAULT bg-light-primary-container dark:bg-dark-primary-container">
+                  <span class="relative z-10 w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">2</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-light-on-primary-container dark:text-dark-on-primary-container" data-design-text-token="label-lg">Environment</span>
+                    <span class="font-caption text-caption text-light-on-primary-container dark:text-dark-on-primary-container" data-design-text-token="caption">Verify local tools</span>
+                  </div>
+                </a>
+              </li>
+
+              <!-- Step 3: Upcoming -->
+              <li>
+                <a href="../installation/Installation.html" class="flex items-start gap-3 p-2 rounded-DEFAULT hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                  <span class="relative z-10 w-6 h-6 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-strong dark:border-dark-outline-strong text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">3</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Installation</span>
+                    <span class="font-caption text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="caption">Install dependencies</span>
+                  </div>
+                </a>
+              </li>
+
+              <!-- Step 4: Upcoming -->
+              <li>
+                <a href="../project/Project.html" class="flex items-start gap-3 p-2 rounded-DEFAULT hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                  <span class="relative z-10 w-6 h-6 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-strong dark:border-dark-outline-strong text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">4</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Project</span>
+                    <span class="font-caption text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="caption">Scaffold workspace</span>
+                  </div>
+                </a>
+              </li>
+
+              <!-- Step 5: Upcoming -->
+              <li>
+                <a href="../ai-agent/AiAgent.html" class="flex items-start gap-3 p-2 rounded-DEFAULT hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                  <span class="relative z-10 w-6 h-6 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-strong dark:border-dark-outline-strong text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">5</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">AI Agent</span>
+                    <span class="font-caption text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="caption">Generate context &amp; skills</span>
+                  </div>
+                </a>
+              </li>
+            </ol>
+          </nav>
+
+          <div class="mt-gutter-lg p-3 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline">
+            <span class="font-caption text-caption text-light-on-surface-container dark:text-dark-on-surface-container block" data-design-text-token="caption">Selected:</span>
+            <span class="font-label text-label-lg text-light-on-surface-container dark:text-dark-on-surface-container block mt-0.5" data-design-text-token="label-lg">NestJS 10</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-container dark:text-dark-on-surface-container block mt-1" data-design-text-token="mono-sm">TypeScript · Backend</span>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-light-outline dark:border-dark-outline">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">AgentForge v2.4.0</span>
+        </div>
+      </aside>
+
+      <!-- Main Column -->
+      <div class="flex-1 flex flex-col min-w-0">
+        <main class="flex-1 p-gutter-xl">
+          <div class="max-w-[1100px] mx-auto flex flex-col gap-gutter-lg">
+
+            <!-- Title + Framework Version Dropdown -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-center gap-3">
+                  <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Environment check</h1>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-0.5 rounded-btn bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container border border-light-outline dark:border-dark-outline">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">NestJS</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1" data-design-text-token="body-md">
+                  Verify required runtimes, package managers, and CLI tooling on your workstation before installation.
+                </p>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm">
+                <label for="fw-version" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Target version</label>
+                <select id="fw-version" class="rounded-DEFAULT bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline px-3 py-1.5 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+                  <option>10.4.x (LTS)</option>
+                  <option>11.0.x (Latest)</option>
+                  <option>9.4.x (Maintenance)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Summary Strip above the table -->
+            <div class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-DEFAULT p-4 shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex-1 min-w-[260px] flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">3 of 5 requirements met</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">60%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+                  <div class="h-full w-3/5 rounded-full bg-light-primary dark:bg-dark-primary"></div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" onclick="simulateRecheck()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm px-4 py-2 rounded-btn bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                  <i data-lucide="refresh-cw" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Re-check</span>
+                </button>
+                <a href="../installation/Installation.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-4 py-2 rounded-btn bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Install missing tools</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Two-column content: Bordered Table (left 2/3) + Recommendations Card (right 1/3) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+              <!-- Bordered Table -->
+              <div class="lg:col-span-8">
+                <div id="env-table-wrap" data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-DEFAULT overflow-hidden shadow-sm">
+                  <table class="w-full text-left border-collapse">
+                    <thead class="bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline dark:border-dark-outline">
+                      <tr>
+                        <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-container dark:text-dark-on-surface-container"><span data-design-text-token="label-md">Tool</span></th>
+                        <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-container dark:text-dark-on-surface-container"><span data-design-text-token="label-md">Required</span></th>
+                        <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-container dark:text-dark-on-surface-container"><span data-design-text-token="label-md">Detected</span></th>
+                        <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-container dark:text-dark-on-surface-container"><span data-design-text-token="label-md">Status</span></th>
+                        <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-container dark:text-dark-on-surface-container text-right"><span data-design-text-token="label-md">Action</span></th>
+                      </tr>
+                    </thead>
+                    <tbody id="env-tbody" class="divide-y divide-light-outline dark:divide-dark-outline">
+                      <tr class="hover:bg-light-background dark:hover:bg-dark-background transition-colors duration-state-change">
+                        <td class="px-4 py-3.5"><span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Node.js</span></td>
+                        <td class="px-4 py-3.5"><span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">&gt;= 20.11.0</span></td>
+                        <td class="px-4 py-3.5"><span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">v20.18.0</span></td>
+                        <td class="px-4 py-3.5">
+                          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-btn bg-success-container text-on-success-container">
+                            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                            <span class="font-label text-label-md" data-design-text-token="label-md">Installed</span>
+                          </span>
+                        </td>
+                        <td class="px-4 py-3.5 text-right"><span class="font-caption text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="caption">Verified</span></td>
+                      </tr>
+
+                      <tr class="hover:bg-light-background dark:hover:bg-dark-background transition-colors duration-state-change">
+                        <td class="px-4 py-3.5"><span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">pnpm</span></td>
+                        <td class="px-4 py-3.5"><span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">&gt;= 9.0.0</span></td>
+                        <td class="px-4 py-3.5"><span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">v9.12.2</span></td>
+                        <td class="px-4 py-3.5">
+                          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-btn bg-success-container text-on-success-container">
+                            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                            <span class="font-label text-label-md" data-design-text-token="label-md">Installed</span>
+                          </span>
+                        </td>
+                        <td class="px-4 py-3.5 text-right"><span class="font-caption text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="caption">Verified</span></td>
+                      </tr>
+
+                      <tr class="hover:bg-light-background dark:hover:bg-dark-background transition-colors duration-state-change">
+                        <td class="px-4 py-3.5"><span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Git</span></td>
+                        <td class="px-4 py-3.5"><span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">&gt;= 2.40.0</span></td>
+                        <td class="px-4 py-3.5"><span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">v2.47.1</span></td>
+                        <td class="px-4 py-3.5">
+                          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-btn bg-success-container text-on-success-container">
+                            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                            <span class="font-label text-label-md" data-design-text-token="label-md">Installed</span>
+                          </span>
+                        </td>
+                        <td class="px-4 py-3.5 text-right"><span class="font-caption text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="caption">Verified</span></td>
+                      </tr>
+
+                      <tr class="hover:bg-light-background dark:hover:bg-dark-background transition-colors duration-state-change">
+                        <td class="px-4 py-3.5"><span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">@nestjs/cli</span></td>
+                        <td class="px-4 py-3.5"><span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">&gt;= 10.4.0</span></td>
+                        <td class="px-4 py-3.5"><span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">v9.5.0</span></td>
+                        <td class="px-4 py-3.5">
+                          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-btn bg-warning-container text-on-warning-container">
+                            <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                            <span class="font-label text-label-md" data-design-text-token="label-md">Outdated</span>
+                          </span>
+                        </td>
+                        <td class="px-4 py-3.5 text-right">
+                          <button type="button" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center px-3 py-1 rounded-btn bg-transparent text-light-primary dark:text-dark-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change">
+                            <span class="font-label text-label-lg" data-design-text-token="label-lg">Install</span>
+                          </button>
+                        </td>
+                      </tr>
+
+                      <tr class="hover:bg-light-background dark:hover:bg-dark-background transition-colors duration-state-change">
+                        <td class="px-4 py-3.5"><span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Docker Engine</span></td>
+                        <td class="px-4 py-3.5"><span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">&gt;= 24.0.0</span></td>
+                        <td class="px-4 py-3.5"><span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-md">Not found</span></td>
+                        <td class="px-4 py-3.5">
+                          <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-btn bg-error-container text-on-error-container">
+                            <span class="w-1.5 h-1.5 rounded-full bg-error" aria-hidden="true"></span>
+                            <span class="font-label text-label-md" data-design-text-token="label-md">Missing</span>
+                          </span>
+                        </td>
+                        <td class="px-4 py-3.5 text-right">
+                          <button type="button" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center px-3 py-1 rounded-btn bg-transparent text-light-primary dark:text-dark-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change">
+                            <span class="font-label text-label-lg" data-design-text-token="label-lg">Install</span>
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+
+                    <!-- Loading Skeleton Rows (shown during Re-check) -->
+                    <tbody id="env-skeleton" class="hidden divide-y divide-light-outline dark:divide-dark-outline">
+                      <tr class="animate-pulse">
+                        <td class="px-4 py-4"><div class="h-4 w-24 rounded-sm bg-light-surface-container dark:bg-dark-surface-container"></div></td>
+                        <td class="px-4 py-4"><div class="h-4 w-20 rounded-sm bg-light-surface-container dark:bg-dark-surface-container"></div></td>
+                        <td class="px-4 py-4"><div class="h-4 w-16 rounded-sm bg-light-surface-container dark:bg-dark-surface-container"></div></td>
+                        <td class="px-4 py-4"><div class="h-5 w-20 rounded-btn bg-light-surface-container dark:bg-dark-surface-container"></div></td>
+                        <td class="px-4 py-4"><div class="h-4 w-12 ml-auto rounded-sm bg-light-surface-container dark:bg-dark-surface-container"></div></td>
+                      </tr>
+                      <tr class="animate-pulse">
+                        <td class="px-4 py-4"><div class="h-4 w-20 rounded-sm bg-light-surface-container dark:bg-dark-surface-container"></div></td>
+                        <td class="px-4 py-4"><div class="h-4 w-20 rounded-sm bg-light-surface-container dark:bg-dark-surface-container"></div></td>
+                        <td class="px-4 py-4"><div class="h-4 w-16 rounded-sm bg-light-surface-container dark:bg-dark-surface-container"></div></td>
+                        <td class="px-4 py-4"><div class="h-5 w-20 rounded-btn bg-light-surface-container dark:bg-dark-surface-container"></div></td>
+                        <td class="px-4 py-4"><div class="h-4 w-12 ml-auto rounded-sm bg-light-surface-container dark:bg-dark-surface-container"></div></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Right Column Card: Recommendations -->
+              <aside class="lg:col-span-4">
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-DEFAULT p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                  <header class="flex items-center gap-2.5">
+                    <i data-lucide="info" class="w-5 h-5 text-light-on-surface-variant dark:text-dark-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+                    <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Recommendations</h3>
+                  </header>
+
+                  <div class="flex flex-col gap-gutter-md">
+                    <div class="pb-3 border-b border-light-outline dark:border-dark-outline">
+                      <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface block" data-design-text-token="label-md">NestJS CLI 10.4+</span>
+                      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1" data-design-text-token="body-md">
+                        Upgrade global <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">@nestjs/cli</span> to 10.4.x to avoid SWC compiler flag mismatches during scaffolding.
+                      </p>
+                    </div>
+
+                    <div class="pb-3 border-b border-light-outline dark:border-dark-outline">
+                      <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface block" data-design-text-token="label-md">Node.js 20.18 LTS</span>
+                      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1" data-design-text-token="body-md">
+                        Your detected runtime meets the recommended LTS baseline for native test runner and TypeScript 5.6 support.
+                      </p>
+                    </div>
+
+                    <div>
+                      <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface block" data-design-text-token="label-md">Docker Desktop / Engine</span>
+                      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1" data-design-text-token="body-md">
+                        Required only if you enable PostgreSQL or Redis container compose templates in Step 4.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              </aside>
+
+            </div>
+          </div>
+        </main>
+
+        <!-- Sticky Footer Action Bar -->
+        <footer class="sticky bottom-0 z-20 bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline px-gutter-xl py-4">
+          <div class="max-w-[1100px] mx-auto flex items-center justify-between">
+            <a href="../framework/Framework.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded-btn bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Back</span>
+            </a>
+
+            <a href="../installation/Installation.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded-btn bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue</span>
+              <i data-lucide="arrow-right" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+            </a>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function simulateRecheck() {
+      const tbody = document.getElementById('env-tbody');
+      const skel = document.getElementById('env-skeleton');
+      tbody.classList.add('hidden');
+      skel.classList.remove('hidden');
+      setTimeout(() => {
+        skel.classList.add('hidden');
+        tbody.classList.remove('hidden');
+      }, 900);
+    }
+  </script>
+
+
+</body></html>

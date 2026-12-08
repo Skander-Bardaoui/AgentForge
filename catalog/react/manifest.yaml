@@ -1,0 +1,43 @@
+id: react
+name: React
+description: Component-based TypeScript frontend built with the Vite development toolchain.
+category: frontend
+language: TypeScript
+logo: logo.svg
+recommendedVersion: '19'
+requirements:
+  - id: node
+    name: Node.js
+    minVersion: '20.19.0'
+    checkCommand: node --version
+    versionRegex: 'v(\d+\.\d+\.\d+)'
+    install:
+      windows: winget install --id OpenJS.NodeJS.LTS --exact
+      macos: brew install node@20
+      linux: sudo apt-get install -y nodejs npm
+  - id: npm
+    name: npm
+    minVersion: '10.0.0'
+    checkCommand: npm --version
+    versionRegex: '(\d+\.\d+\.\d+)'
+    install:
+      windows: npm install --global npm@10
+      macos: npm install --global npm@10
+      linux: npm install --global npm@10
+scaffold:
+  command: npm create vite@latest {{projectName}} -- --template {{template}}
+  variables:
+    - name: projectName
+      description: Directory name for the generated frontend application.
+      default: agentforge-web
+      required: true
+    - name: template
+      description: Vite template name, for example react-ts or react-swc-ts.
+      default: react-ts
+docs:
+  - title: React documentation
+    url: https://react.dev/
+  - title: Vite guide
+    url: https://vite.dev/guide/
+  - title: Testing Library
+    url: https://testing-library.com/docs/react-testing-library/intro/

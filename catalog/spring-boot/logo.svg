@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Spring Boot">
+  <rect width="48" height="48" rx="12" fill="#6DB33F" />
+  <path d="M12 31c11 3.5 20-3 22-17-11 1.5-19 6-22 17Z" fill="#FFFFFF" />
+  <path d="M14 32c3.5-8 9-12 16-14" fill="none" stroke="#6DB33F" stroke-width="2" stroke-linecap="round" />
+</svg>

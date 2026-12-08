@@ -1,0 +1,40 @@
+id: symfony
+name: Symfony
+description: Reusable PHP components and a flexible framework for long-lived services and APIs.
+category: backend
+language: PHP
+logo: logo.svg
+recommendedVersion: '7.3'
+requirements:
+  - id: php
+    name: PHP
+    minVersion: '8.2.0'
+    checkCommand: php --version
+    versionRegex: 'PHP (\d+\.\d+\.\d+)'
+    install:
+      windows: winget install --id PHP.PHP.8.3 --exact
+      macos: brew install php@8.3
+      linux: sudo apt-get install -y php8.3-cli php8.3-mbstring php8.3-xml php8.3-curl
+  - id: composer
+    name: Composer
+    minVersion: '2.7.0'
+    checkCommand: composer --version
+    versionRegex: 'version[^0-9]*(\d+\.\d+\.\d+)'
+    install:
+      windows: php -r "$bin=PHP_BINDIR; copy('https://getcomposer.org/composer-stable.phar',$bin.'/composer.phar'); $links=getenv('LOCALAPPDATA').'/Microsoft/WinGet/Links'; @mkdir($links,0777,true); file_put_contents($links.'/composer.bat','@php '.chr(34).$bin.'/composer.phar'.chr(34).' %*');"
+      macos: brew install composer
+      linux: sudo apt-get install -y composer
+scaffold:
+  command: composer create-project symfony/skeleton {{projectName}} --no-interaction
+  variables:
+    - name: projectName
+      description: Directory name for the generated Symfony application.
+      default: agentforge-api
+      required: true
+docs:
+  - title: Symfony documentation
+    url: https://symfony.com/doc/current/index.html
+  - title: Symfony best practices
+    url: https://symfony.com/doc/current/best_practices.html
+  - title: Composer documentation
+    url: https://getcomposer.org/doc/

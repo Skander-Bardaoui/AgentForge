@@ -1,0 +1,55 @@
+id: angular
+name: Angular
+description: Structured TypeScript frontend framework with standalone components, routing, and dependency injection.
+category: frontend
+language: TypeScript
+logo: logo.svg
+recommendedVersion: '20'
+requirements:
+  - id: node
+    name: Node.js
+    minVersion: '20.19.0'
+    checkCommand: node --version
+    versionRegex: 'v(\d+\.\d+\.\d+)'
+    install:
+      windows: winget install --id OpenJS.NodeJS.LTS --exact
+      macos: brew install node@20
+      linux: sudo apt-get install -y nodejs npm
+  - id: npm
+    name: npm
+    minVersion: '10.0.0'
+    checkCommand: npm --version
+    versionRegex: '(\d+\.\d+\.\d+)'
+    install:
+      windows: npm install --global npm@10
+      macos: npm install --global npm@10
+      linux: npm install --global npm@10
+  - id: angular-cli
+    name: Angular CLI
+    minVersion: '20.0.0'
+    checkCommand: ng version
+    versionRegex: 'Angular CLI:\s*(\d+\.\d+\.\d+)'
+    install:
+      windows: npm install --global @angular/cli@20
+      macos: npm install --global @angular/cli@20
+      linux: npm install --global @angular/cli@20
+scaffold:
+  command: ng new {{projectName}} --routing --style={{style}} --package-manager={{packageManager}} --strict --skip-git --defaults
+  variables:
+    - name: projectName
+      description: Directory and workspace name for the generated application.
+      default: agentforge-web
+      required: true
+    - name: style
+      description: Stylesheet format accepted by the Angular CLI.
+      default: css
+    - name: packageManager
+      description: Package manager used to install workspace dependencies.
+      default: npm
+docs:
+  - title: Angular documentation
+    url: https://angular.dev/
+  - title: Angular CLI reference
+    url: https://angular.dev/tools/cli
+  - title: RxJS documentation
+    url: https://rxjs.dev/guide/overview

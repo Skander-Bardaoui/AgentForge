@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="en" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3. Installation — AgentForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-hover': '#1E40AF',
+        'success': '#16A34A',
+        'success-container': '#F0FDF4',
+        'on-success-container': '#15803D',
+        'warning': '#D97706',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#B45309',
+        'error': '#DC2626',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#B91C1C',
+        'terminal-bg': '#0F172A',
+        'terminal-text': '#E2E8F0',
+        'terminal-muted': '#94A3B8',
+        'terminal-border': '#1E293B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-container': '#F1F5F9',
+        'light-on-surface-container': '#0F172A',
+        'light-on-surface-variant': '#64748B',
+        'light-outline': '#E2E8F0',
+        'light-outline-strong': '#CBD5E1',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF6FF',
+        'light-on-primary-container': '#1E40AF',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container': '#1E293B',
+        'dark-on-surface-container': '#F8FAFC',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#334155',
+        'dark-outline-strong': '#475569',
+        'dark-primary': '#3B82F6',
+        'dark-on-primary': '#0B1120',
+        'dark-primary-container': '#172554',
+        'dark-on-primary-container': '#DBEAFE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'btn': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header (56px) -->
+    <header class="h-14 bg-light-surface dark:bg-dark-surface border-b border-light-outline dark:border-dark-outline px-gutter-lg flex items-center justify-between sticky top-0 z-30 shrink-0">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="../framework/Framework.html" class="flex items-center gap-2.5 text-light-on-surface dark:text-dark-on-surface">
+          <div class="w-7 h-7 rounded-btn bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+          </div>
+          <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">AgentForge</span>
+        </a>
+
+        <div class="h-4 w-px bg-light-outline dark:bg-dark-outline" aria-hidden="true"></div>
+
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5">
+          <span class="font-caption text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="caption">Workspace</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-light-on-surface-variant dark:text-dark-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+          <span class="font-caption text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="caption">NestJS 10</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-light-on-surface-variant dark:text-dark-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">3. Installation</span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" class="inline-flex items-center gap-gutter-sm px-2.5 py-1.5 rounded-btn bg-light-background dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-outline-strong transition-colors duration-state-change">
+          <i data-lucide="search" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+          <span class="font-caption text-caption" data-design-text-token="caption">Search</span>
+          <kbd class="px-1.5 py-0.5 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Ctrl+K</kbd>
+        </button>
+
+        <a href="../skills-library/SkillsLibrary.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-btn bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <i data-lucide="book-open" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Skills</span>
+        </a>
+
+        <a href="../settings/Settings.html" aria-label="Settings" class="inline-flex items-center justify-center w-8 h-8 rounded-btn bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <i data-lucide="settings" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        </a>
+
+        <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Theme and language preferences" class="inline-flex items-center gap-1.5 pl-1.5 pr-2 py-1 rounded-btn border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span class="w-6 h-6 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5" stroke-width="1.5" aria-hidden="true"></i>
+          </span>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-light-on-surface-variant dark:text-dark-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="flex-1 flex">
+      <!-- Left Vertical Progress Rail -->
+      <aside class="w-[260px] shrink-0 bg-light-surface dark:bg-dark-surface border-r border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col justify-between">
+        <div>
+          <div class="mb-gutter-md">
+            <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Project setup</h2>
+            <p class="font-caption text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5" data-design-text-token="caption">Configure stack &amp; AI context</p>
+          </div>
+
+          <nav aria-label="Setup steps" class="relative">
+            <div class="absolute left-5 top-5 bottom-5 w-px bg-light-outline dark:bg-dark-outline" aria-hidden="true"></div>
+            <ol class="relative flex flex-col gap-1">
+              <li>
+                <a href="../framework/Framework.html" class="flex items-start gap-3 p-2 rounded-DEFAULT hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                  <span class="relative z-10 w-6 h-6 rounded-full bg-success text-light-on-primary flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5" stroke-width="2"></i></span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Framework</span>
+                    <span class="font-caption text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="caption">Select target stack</span>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="../environment/Environment.html" class="flex items-start gap-3 p-2 rounded-DEFAULT hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                  <span class="relative z-10 w-6 h-6 rounded-full bg-success text-light-on-primary flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5" stroke-width="2"></i></span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Environment</span>
+                    <span class="font-caption text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="caption">Verify local tools</span>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="../installation/Installation.html" class="flex items-start gap-3 p-2 rounded-DEFAULT bg-light-primary-container dark:bg-dark-primary-container">
+                  <span class="relative z-10 w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0 mt-0.5"><span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">3</span></span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-light-on-primary-container dark:text-dark-on-primary-container" data-design-text-token="label-lg">Installation</span>
+                    <span class="font-caption text-caption text-light-on-primary-container dark:text-dark-on-primary-container" data-design-text-token="caption">Install dependencies</span>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="../project/Project.html" class="flex items-start gap-3 p-2 rounded-DEFAULT hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                  <span class="relative z-10 w-6 h-6 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-strong dark:border-dark-outline-strong text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center shrink-0 mt-0.5"><span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">4</span></span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Project</span>
+                    <span class="font-caption text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="caption">Scaffold workspace</span>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="../ai-agent/AiAgent.html" class="flex items-start gap-3 p-2 rounded-DEFAULT hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                  <span class="relative z-10 w-6 h-6 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-strong dark:border-dark-outline-strong text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center shrink-0 mt-0.5"><span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">5</span></span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">AI Agent</span>
+                    <span class="font-caption text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="caption">Generate context &amp; skills</span>
+                  </div>
+                </a>
+              </li>
+            </ol>
+          </nav>
+
+          <div class="mt-gutter-lg p-3 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline">
+            <span class="font-caption text-caption text-light-on-surface-container dark:text-dark-on-surface-container block" data-design-text-token="caption">Selected:</span>
+            <span class="font-label text-label-lg text-light-on-surface-container dark:text-dark-on-surface-container block mt-0.5" data-design-text-token="label-lg">NestJS 10</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-container dark:text-dark-on-surface-container block mt-1" data-design-text-token="mono-sm">TypeScript · Backend</span>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-light-outline dark:border-dark-outline">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">AgentForge v2.4.0</span>
+        </div>
+      </aside>
+
+      <!-- Main Column -->
+      <div class="flex-1 flex flex-col min-w-0">
+        <main class="flex-1 p-gutter-xl">
+          <div class="max-w-[1100px] mx-auto flex flex-col gap-gutter-lg">
+
+            <!-- Title + Modal Trigger -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Tool installation</h1>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1" data-design-text-token="body-md">
+                  Installing missing and outdated dependencies for NestJS 10. Each privileged command requires confirmation.
+                </p>
+              </div>
+              <button type="button" onclick="document.getElementById(&#39;confirm-modal&#39;).classList.remove(&#39;hidden&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm px-4 py-2 rounded-btn bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                <i data-lucide="terminal" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Confirm next command</span>
+              </button>
+            </div>
+
+            <!-- Failure Alert Banner with Retry Step -->
+            <div role="alert" class="bg-error-container border border-error rounded-DEFAULT p-4 flex items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-3">
+                <i data-lucide="alert-circle" class="w-5 h-5 text-error shrink-0 mt-0.5" stroke-width="1.5" aria-hidden="true"></i>
+                <div>
+                  <h3 class="font-label text-label-lg text-on-error-container" data-design-text-token="label-lg">Step 3 failed: Docker Engine daemon unreachable</h3>
+                  <p class="font-body text-body-md text-on-error-container mt-0.5" data-design-text-token="body-md">
+                    <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">brew install --cask docker</span> exited with code 1. Ensure Homebrew Cask permissions are granted and retry.
+                  </p>
+                </div>
+              </div>
+              <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-btn bg-light-surface text-on-error-container border border-error hover:bg-error-container transition-colors duration-state-change shrink-0">
+                <i data-lucide="rotate-ccw" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Retry step</span>
+              </button>
+            </div>
+
+            <!-- Two-column layout: Left Steps List + Right Log Console -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+              <!-- Left: Vertical list of install steps -->
+              <div class="lg:col-span-5 bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-DEFAULT p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between pb-3 border-b border-light-outline dark:border-dark-outline">
+                  <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Execution queue</h2>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2 / 4 completed</span>
+                </div>
+
+                <ol class="flex flex-col gap-3">
+                  <!-- Success step -->
+                  <li class="flex items-start justify-between gap-3 p-3 rounded-DEFAULT bg-light-background dark:bg-dark-background border border-light-outline dark:border-dark-outline">
+                    <div class="flex items-start gap-3">
+                      <span class="w-5 h-5 rounded-full bg-success-container text-success flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="check" class="w-3.5 h-3.5" stroke-width="2"></i>
+                      </span>
+                      <div>
+                        <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface block" data-design-text-token="label-lg">Verify pnpm global bin</span>
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block mt-0.5" data-design-text-token="mono-sm">pnpm setup --silent</span>
+                      </div>
+                    </div>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">1.2s</span>
+                  </li>
+
+                  <!-- Running step with spinner -->
+                  <li class="flex items-start justify-between gap-3 p-3 rounded-DEFAULT bg-light-primary-container dark:bg-dark-primary-container border border-light-primary dark:border-dark-primary">
+                    <div class="flex items-start gap-3">
+                      <span class="w-5 h-5 flex items-center justify-center text-light-primary dark:text-dark-primary shrink-0 mt-0.5">
+                        <i data-lucide="loader-2" class="w-4 h-4 animate-spin" stroke-width="2"></i>
+                      </span>
+                      <div>
+                        <span class="font-label text-label-lg text-light-on-primary-container dark:text-dark-on-primary-container block" data-design-text-token="label-lg">Upgrade @nestjs/cli</span>
+                        <span class="font-mono text-mono-sm text-light-on-primary-container dark:text-dark-on-primary-container block mt-0.5" data-design-text-token="mono-sm">pnpm add -g @nestjs/cli@^10.4.0</span>
+                      </div>
+                    </div>
+                    <span class="font-mono text-mono-sm text-light-on-primary-container dark:text-dark-on-primary-container tabular-nums shrink-0" data-design-text-token="mono-sm">4.8s</span>
+                  </li>
+
+                  <!-- Failed step -->
+                  <li class="flex items-start justify-between gap-3 p-3 rounded-DEFAULT bg-error-container border border-error">
+                    <div class="flex items-start gap-3">
+                      <span class="w-5 h-5 rounded-full bg-error text-light-on-primary flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="x" class="w-3.5 h-3.5" stroke-width="2"></i>
+                      </span>
+                      <div>
+                        <span class="font-label text-label-lg text-on-error-container block" data-design-text-token="label-lg">Install Docker Engine</span>
+                        <span class="font-mono text-mono-sm text-on-error-container block mt-0.5" data-design-text-token="mono-sm">brew install --cask docker</span>
+                      </div>
+                    </div>
+                    <span class="font-mono text-mono-sm text-on-error-container tabular-nums shrink-0" data-design-text-token="mono-sm">12.4s</span>
+                  </li>
+
+                  <!-- Pending step -->
+                  <li class="flex items-start justify-between gap-3 p-3 rounded-DEFAULT bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline">
+                    <div class="flex items-start gap-3">
+                      <span class="w-5 h-5 rounded-full border border-light-outline-strong dark:border-dark-outline-strong flex items-center justify-center shrink-0 mt-0.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-light-on-surface-variant dark:bg-dark-on-surface-variant"></span>
+                      </span>
+                      <div>
+                        <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant block" data-design-text-token="label-lg">Re-verify PATH &amp; binaries</span>
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block mt-0.5" data-design-text-token="mono-sm">nest --version &amp;&amp; docker -v</span>
+                      </div>
+                    </div>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">--</span>
+                  </li>
+                </ol>
+              </div>
+
+              <!-- Right: Log Console Card (#0F172A) -->
+              <div class="lg:col-span-7 bg-terminal-bg border border-terminal-border rounded-DEFAULT overflow-hidden shadow-sm flex flex-col">
+                <!-- Console Toolbar -->
+                <div class="px-4 py-2.5 border-b border-terminal-border flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="terminal" class="w-4 h-4 text-terminal-muted" stroke-width="1.5" aria-hidden="true"></i>
+                    <span class="font-label text-label-md text-terminal-text" data-design-text-token="label-md">Installation output</span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <div class="relative">
+                      <i data-lucide="search" class="w-3.5 h-3.5 text-terminal-muted absolute left-2.5 top-1/2 -translate-y-1/2" stroke-width="1.5" aria-hidden="true"></i>
+                      <input type="text" placeholder="Search logs..." class="w-40 pl-7 pr-2 py-1 rounded-btn bg-terminal-border border border-terminal-border font-mono text-mono-sm text-terminal-text placeholder:text-terminal-muted focus:outline-none focus:ring-1 focus:ring-light-primary">
+                    </div>
+
+                    <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-btn bg-terminal-border text-terminal-text hover:text-light-on-primary transition-colors duration-state-change">
+                      <i data-lucide="copy" class="w-3.5 h-3.5" stroke-width="1.5" aria-hidden="true"></i>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Copy</span>
+                    </button>
+
+                    <button type="button" onclick="document.getElementById(&#39;log-body&#39;).innerHTML=&#39;&#39;" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-btn bg-terminal-border text-terminal-text hover:text-light-on-primary transition-colors duration-state-change">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5" stroke-width="1.5" aria-hidden="true"></i>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Clear</span>
+                    </button>
+
+                    <label class="inline-flex items-center gap-1.5 px-2 py-1 rounded-btn bg-terminal-border text-terminal-text cursor-pointer">
+                      <input type="checkbox" checked class="w-3.5 h-3.5 rounded-sm bg-terminal-bg border-terminal-muted text-light-primary focus:ring-0">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Auto-scroll</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Monospace Log Body -->
+                <div id="log-body" class="p-4 font-mono text-mono-md text-terminal-text space-y-1.5 max-h-[380px] overflow-y-auto">
+                  <div class="text-terminal-muted" data-design-text-token="mono-md">[12:14:02] $ pnpm setup --silent</div>
+                  <div data-design-text-token="mono-md">[12:14:03] PNPM_HOME=&#34;/Users/dev/Library/pnpm&#34; verified in ~/.zshrc</div>
+                  <div class="text-terminal-muted pt-1" data-design-text-token="mono-md">[12:14:04] $ pnpm add -g @nestjs/cli@^10.4.0</div>
+                  <div data-design-text-token="mono-md">[12:14:05] Resolving packages from https://registry.npmjs.org/@nestjs/cli...</div>
+                  <div data-design-text-token="mono-md">[12:14:06] Packages: +142 -98</div>
+                  <div data-design-text-token="mono-md">[12:14:08] + @nestjs/cli 10.4.9</div>
+                  <div class="text-terminal-muted pt-1" data-design-text-token="mono-md">[12:14:09] $ brew install --cask docker</div>
+                  <div data-design-text-token="mono-md">[12:14:11] ==&gt; Downloading https://desktop.docker.com/mac/main/arm64/Docker.dmg</div>
+                  <div class="text-error-container" data-design-text-token="mono-md">[12:14:21] Error: Failure while executing; `hdiutil attach` exited with status 1 (sudo required).</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </main>
+
+        <!-- Sticky Footer Action Bar -->
+        <footer class="sticky bottom-0 z-20 bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline px-gutter-xl py-4">
+          <div class="max-w-[1100px] mx-auto flex items-center justify-between">
+            <a href="../environment/Environment.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded-btn bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Back</span>
+            </a>
+            <a href="../project/Project.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded-btn bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue</span>
+              <i data-lucide="arrow-right" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+            </a>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (480px) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-terminal-bg/40">
+    <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-[480px] bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-DEFAULT shadow-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="terminal" class="w-5 h-5 text-light-primary dark:text-dark-primary" stroke-width="1.5" aria-hidden="true"></i>
+          <h2 id="modal-title" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Run command?</h2>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;confirm-modal&#39;).classList.add(&#39;hidden&#39;)" aria-label="Close modal" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <i data-lucide="x" class="w-4 h-4" stroke-width="1.5"></i>
+        </button>
+      </div>
+
+      <div class="p-3 rounded-DEFAULT bg-terminal-bg border border-terminal-border font-mono text-mono-md text-terminal-text overflow-x-auto" data-design-text-token="mono-md">
+        brew install --cask docker
+      </div>
+
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+        This command installs Docker Desktop into /Applications and may prompt for your macOS administrator password.
+      </p>
+
+      <div class="flex items-center justify-end gap-gutter-sm pt-2">
+        <button type="button" onclick="document.getElementById(&#39;confirm-modal&#39;).classList.add(&#39;hidden&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="px-4 py-2 rounded-btn bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button type="button" onclick="document.getElementById(&#39;confirm-modal&#39;).classList.add(&#39;hidden&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="px-4 py-2 rounded-btn bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Skip</span>
+        </button>
+        <button type="button" onclick="document.getElementById(&#39;confirm-modal&#39;).classList.add(&#39;hidden&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-4 py-2 rounded-btn bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-primary-hover">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Run command</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

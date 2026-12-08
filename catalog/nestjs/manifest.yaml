@@ -1,0 +1,52 @@
+id: nestjs
+name: NestJS
+description: Modular Node.js backend framework with dependency injection, decorators, and TypeScript-first tooling.
+category: backend
+language: TypeScript
+logo: logo.svg
+recommendedVersion: '10'
+requirements:
+  - id: node
+    name: Node.js
+    minVersion: '20.19.0'
+    checkCommand: node --version
+    versionRegex: 'v(\d+\.\d+\.\d+)'
+    install:
+      windows: winget install --id OpenJS.NodeJS.LTS --exact
+      macos: brew install node@20
+      linux: sudo apt-get install -y nodejs npm
+  - id: npm
+    name: npm
+    minVersion: '10.0.0'
+    checkCommand: npm --version
+    versionRegex: '(\d+\.\d+\.\d+)'
+    install:
+      windows: npm install --global npm@10
+      macos: npm install --global npm@10
+      linux: npm install --global npm@10
+  - id: nestjs-cli
+    name: NestJS CLI
+    minVersion: '10.0.0'
+    checkCommand: nest --version
+    versionRegex: '(\d+\.\d+\.\d+)'
+    install:
+      windows: npm install --global @nestjs/cli@10
+      macos: npm install --global @nestjs/cli@10
+      linux: npm install --global @nestjs/cli@10
+scaffold:
+  command: nest new {{projectName}} --package-manager {{packageManager}} --skip-git --strict
+  variables:
+    - name: projectName
+      description: Directory and package name for the generated service.
+      default: agentforge-api
+      required: true
+    - name: packageManager
+      description: Package manager used by the NestJS CLI.
+      default: npm
+docs:
+  - title: NestJS documentation
+    url: https://docs.nestjs.com/
+  - title: NestJS CLI reference
+    url: https://docs.nestjs.com/cli/overview
+  - title: NestJS testing guide
+    url: https://docs.nestjs.com/fundamentals/testing

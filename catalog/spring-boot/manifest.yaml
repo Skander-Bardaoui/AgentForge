@@ -1,0 +1,43 @@
+id: spring-boot
+name: Spring Boot
+description: Opinionated JVM backend framework for production-ready Spring services on Java 21.
+category: backend
+language: Java
+logo: logo.svg
+recommendedVersion: '3.5'
+requirements:
+  - id: jdk
+    name: JDK
+    minVersion: '21.0.0'
+    checkCommand: java -version
+    versionRegex: 'version "([^"]+)"'
+    install:
+      windows: winget install --id EclipseAdoptium.Temurin.21.JDK --exact
+      macos: brew install --cask temurin@21
+      linux: sudo apt-get update && sudo apt-get install -y openjdk-21-jdk
+scaffold:
+  command: 'curl --fail --location "https://start.spring.io/starter.zip?type=maven-project&language=java&bootVersion={{springBootVersion}}&javaVersion=21&groupId={{groupId}}&artifactId={{projectName}}&name={{projectName}}&packageName={{packageName}}&dependencies={{dependencies}}" --output "{{projectName}}.zip"'
+  variables:
+    - name: projectName
+      description: Maven artifact ID and project directory name.
+      default: agentforge-service
+      required: true
+    - name: groupId
+      description: Maven group ID for the generated project.
+      default: com.example
+    - name: packageName
+      description: Base Java package for generated sources.
+      default: com.example.agentforge
+    - name: springBootVersion
+      description: Spring Boot version requested from Spring Initializr.
+      default: 3.5.0
+    - name: dependencies
+      description: Comma-separated Spring Initializr dependency IDs.
+      default: web,validation,actuator
+docs:
+  - title: Spring Boot reference
+    url: https://docs.spring.io/spring-boot/
+  - title: Spring Initializr
+    url: https://start.spring.io/
+  - title: Spring Framework documentation
+    url: https://docs.spring.io/spring-framework/reference/

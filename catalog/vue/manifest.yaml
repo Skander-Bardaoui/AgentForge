@@ -1,0 +1,40 @@
+id: vue
+name: Vue.js
+description: Progressive TypeScript frontend framework with single-file components and an official Vite-based scaffolder.
+category: frontend
+language: TypeScript
+logo: logo.svg
+recommendedVersion: '3.5'
+requirements:
+  - id: node
+    name: Node.js
+    minVersion: '20.19.0'
+    checkCommand: node --version
+    versionRegex: 'v(\d+\.\d+\.\d+)'
+    install:
+      windows: winget install --id OpenJS.NodeJS.LTS --exact
+      macos: brew install node@22
+      linux: sudo apt-get install -y nodejs npm
+  - id: npm
+    name: npm
+    minVersion: '10.0.0'
+    checkCommand: npm --version
+    versionRegex: '(\d+\.\d+\.\d+)'
+    install:
+      windows: npm install --global npm@10
+      macos: npm install --global npm@10
+      linux: npm install --global npm@10
+scaffold:
+  command: npm create vue@latest {{projectName}} -- --ts --router --pinia --vitest --eslint --prettier
+  variables:
+    - name: projectName
+      description: Directory name for the generated Vue application.
+      default: agentforge-web
+      required: true
+docs:
+  - title: Vue documentation
+    url: https://vuejs.org/guide/
+  - title: create-vue
+    url: https://github.com/vuejs/create-vue
+  - title: Pinia documentation
+    url: https://pinia.vuejs.org/

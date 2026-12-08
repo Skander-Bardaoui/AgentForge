@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Vue.js">
+  <rect width="48" height="48" rx="12" fill="#35495E" />
+  <path d="M10 14h7l7 12 7-12h7L24 38 10 14Z" fill="#41B883" />
+  <path d="M17 14h5l2 3.4 2-3.4h5l-7 12-7-12Z" fill="#FFFFFF" />
+</svg>

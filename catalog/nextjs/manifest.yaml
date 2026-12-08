@@ -1,0 +1,40 @@
+id: nextjs
+name: Next.js
+description: Full-stack React framework with the App Router, server components, and built-in routing.
+category: fullstack
+language: TypeScript
+logo: logo.svg
+recommendedVersion: '16'
+requirements:
+  - id: node
+    name: Node.js
+    minVersion: '20.9.0'
+    checkCommand: node --version
+    versionRegex: 'v(\d+\.\d+\.\d+)'
+    install:
+      windows: winget install --id OpenJS.NodeJS.LTS --exact
+      macos: brew install node@22
+      linux: sudo apt-get install -y nodejs npm
+  - id: npm
+    name: npm
+    minVersion: '10.0.0'
+    checkCommand: npm --version
+    versionRegex: '(\d+\.\d+\.\d+)'
+    install:
+      windows: npm install --global npm@10
+      macos: npm install --global npm@10
+      linux: npm install --global npm@10
+scaffold:
+  command: npx --yes create-next-app@latest {{projectName}} --yes --ts --eslint --tailwind --app --src-dir --import-alias @/* --use-npm
+  variables:
+    - name: projectName
+      description: Directory name for the generated Next.js application.
+      default: agentforge-web
+      required: true
+docs:
+  - title: Next.js documentation
+    url: https://nextjs.org/docs
+  - title: App Router guide
+    url: https://nextjs.org/docs/app
+  - title: Next.js testing
+    url: https://nextjs.org/docs/app/guides/testing

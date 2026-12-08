@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Angular">
+  <rect width="48" height="48" rx="12" fill="#DD0031" />
+  <path d="M24 9 38 14l-2 18-12 7-12-7-2-18 14-5Z" fill="#FFFFFF" />
+  <path d="M24 16 16 33h4l1.6-4h4.8l1.6 4h4L24 16Zm0 5 2.2 5h-4.4L24 21Z" fill="#DD0031" />
+</svg>
