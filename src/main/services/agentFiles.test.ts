@@ -150,9 +150,15 @@ describe('previewAgentFiles', () => {
     const skills = await listAgentSkills('react');
 
     expect(skills.map((entry) => entry.id)).toEqual([
+      'accessibility',
       'architecture',
+      'data-fetching',
+      'forms',
+      'performance',
+      'routing',
       'security',
       'state-management',
+      'styling',
       'testing',
     ]);
 

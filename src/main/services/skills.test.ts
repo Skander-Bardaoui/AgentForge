@@ -171,9 +171,15 @@ describe('skills CRUD', () => {
     const catalogSkills = await store.list('react');
 
     expect(catalogSkills.map((skill) => skill.id)).toEqual([
+      'accessibility',
       'architecture',
+      'data-fetching',
+      'forms',
+      'performance',
+      'routing',
       'security',
       'state-management',
+      'styling',
       'testing',
     ]);
     expect(catalogSkills.every((skill) => skill.enabled)).toBe(true);

@@ -74,17 +74,24 @@ describe('CatalogLoader', () => {
     expect(context.frameworkId).toBe('react');
     expect(context.context).toContain('# React context');
     expect(context.skills.map((skill) => skill.id)).toEqual([
+      'accessibility',
       'architecture',
+      'data-fetching',
+      'forms',
+      'performance',
+      'routing',
       'security',
       'state-management',
+      'styling',
       'testing',
     ]);
-    expect(context.skills[0]).toMatchObject({
+    const architecture = context.skills.find((skill) => skill.id === 'architecture');
+    expect(architecture).toMatchObject({
       id: 'architecture',
       name: 'react-architecture',
       description: expect.stringContaining('Structure React applications'),
     });
-    expect(context.skills[0]?.content).toContain('## When to use this skill');
+    expect(architecture?.content).toContain('## When to use this skill');
   });
 
   it('rejects context requests for unknown frameworks', async () => {
@@ -95,17 +102,72 @@ describe('CatalogLoader', () => {
 
   it('loads context and validated skills for every added framework', async () => {
     const loader = new CatalogLoader(resolve('catalog'));
+    const expectedSkills: Record<string, string[]> = {
+      django: [
+        'architecture',
+        'async',
+        'caching',
+        'celery',
+        'drf',
+        'migrations',
+        'orm-performance',
+        'security',
+        'settings',
+        'testing',
+      ],
+      laravel: [
+        'api-resources',
+        'architecture',
+        'auth',
+        'caching-locks',
+        'eloquent',
+        'events-broadcasting',
+        'queues-horizon',
+        'security',
+        'testing',
+        'validation',
+      ],
+      nextjs: [
+        'architecture',
+        'auth',
+        'caching',
+        'images-fonts',
+        'metadata-seo',
+        'route-handlers',
+        'security',
+        'server-actions',
+        'testing',
+      ],
+      symfony: [
+        'architecture',
+        'caching-ratelimit',
+        'doctrine',
+        'http-client',
+        'messenger',
+        'scheduler',
+        'security',
+        'serialization',
+        'testing',
+      ],
+      vue: [
+        'accessibility',
+        'architecture',
+        'composables',
+        'forms',
+        'performance',
+        'routing',
+        'security',
+        'state-management',
+        'testing',
+      ],
+    };
 
-    for (const frameworkId of ['django', 'laravel', 'nextjs', 'symfony', 'vue']) {
+    for (const [frameworkId, skillIds] of Object.entries(expectedSkills)) {
       const context = await loader.getAgentContext(frameworkId);
 
       expect(context.frameworkId).toBe(frameworkId);
       expect(context.context.length).toBeGreaterThan(0);
-      expect(context.skills.map((skill) => skill.id)).toEqual([
-        'architecture',
-        'security',
-        'testing',
-      ]);
+      expect(context.skills.map((skill) => skill.id)).toEqual(skillIds);
     }
   });
 
